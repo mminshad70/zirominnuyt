@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZIRO MINNU ENTERPRISE</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+/* TOP BAR */
+.topbar {
+  height: 60px;
+  background: #0a0a0a;
+  border-bottom: 2px solid red;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 0 20px red;
+}
+
+.logo {
+  color: red;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 0 0 10px red;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: 100%;
+  background: #111;
+  border-right: 2px solid red;
+  padding: 15px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: 1px solid red;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar button:hover {
+  box-shadow: 0 0 15px red;
+  transform: scale(1.05);
+}
+
+/* MAIN */
+.main {
+  margin-left: 240px;
+  padding: 20px;
+}
+
+/* CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #111;
+  border: 1px solid red;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px red;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px red;
+}
+
+/* HEALTH BAR */
+.health {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid lime;
+  box-shadow: 0 0 15px lime;
+}
+
+/* PARTICLES CANVAS */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">🔥 ZIRO MINNU ENTERPRISE</div>
+  <div>System Optimizer Pro</div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <button onclick="show('dashboard')">Dashboard</button>
+  <button onclick="show('gpu')">GPU Monitor</button>
+  <button onclick="show('cpu')">CPU Status</button>
+  <button onclick="show('ram')">RAM Info</button>
+  <button onclick="boost()">🚀 BOOST PC</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <h1>Performance Dashboard</h1>
+
+    <div class="grid">
+
+      <div class="card">
+        🖥 CPU Usage<br>
+        <h2 id="cpu">35%</h2>
+      </div>
+
+      <div class="card">
+        🎮 GPU Temp<br>
+        <h2 id="gpu">65°C</h2>
+      </div>
+
+      <div class="card">
+        🧠 RAM Usage<br>
+        <h2 id="ram">6.2 GB</h2>
+      </div>
+
+    </div>
+
+    <div class="health">
+      💚 PC Health Score:
+      <h1 id="score">78%</h1>
+    </div>
+  </div>
+
+  <!-- OTHER PAGES -->
+  <div id="gpu" style="display:none;">
+    <h1>GPU MONITOR</h1>
+    <p>Real-time GPU temperature dashboard</p>
+  </div>
+
+  <div id="cpu" style="display:none;">
+    <h1>CPU STATUS</h1>
+  </div>
+
+  <div id="ram" style="display:none;">
+    <h1>RAM INFO</h1>
+  </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+// PAGE SWITCH
+function show(id){
+  document.querySelectorAll(".main > div").forEach(d => d.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+// BOOST EFFECT
+function boost(){
+  alert("🚀 System Boost Activated!");
+  document.getElementById("score").innerText = "95%";
+}
+
+// FAKE LIVE DATA UPDATE
+setInterval(() => {
+  document.getElementById("cpu").innerText = Math.floor(Math.random()*60+20) + "%";
+  document.getElementById("gpu").innerText = Math.floor(Math.random()*30+50) + "°C";
+  document.getElementById("ram").innerText = (Math.random()*8+4).toFixed(1) + " GB";
+}, 2000);
+
+// PARTICLE BACKGROUND
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*3,
+    dx: Math.random()-0.5,
+    dy: Math.random()-0.5
+  });
+}
+
+function animate(){
+  ctx.fillStyle="black";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="red";
+
+  particles.forEach(p=>{
+    p.x += p.dx;
+    p.y += p.dy;
+
+    if(p.x<0||p.x>canvas.width) p.dx*=-1;
+    if(p.y<0||p.y>canvas.height) p.dy*=-1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
